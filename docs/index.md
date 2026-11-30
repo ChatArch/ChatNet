@@ -19,3 +19,4 @@ chatnet proxy autostart print --bind 0.0.0.0 --port 18080 --allow-cidr 172.23.0.
 ## 文档入口
 
 - [CLI 树](cli-tree.md)：真实注册命令树、验收条目和更新规则。
+- [Wi-Fi 离线候选与验证](wifi.md)：明确目标、输入/运行上限、私有状态和无线操作边界。

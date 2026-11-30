@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### Added
+
+- Add scoped `wifi candidates` and `wifi verify`: local wordlists, bounded hc22000 inputs,
+  exact SSID/AP validation, private ChatArch state and process-group runtime limits.
+- Add `wifi observe` and `wifi radio status/channel` entrypoints; radio retuning requires
+  explicit disassociation consent and does not promise automatic restoration.
+- Distinguish exhausted candidate sets from backend errors and keep recovered secrets out of JSON output.
+
 ## 0.2.5 - 2026-10-14
 
 ### 修正

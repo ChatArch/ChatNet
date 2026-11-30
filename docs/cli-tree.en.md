@@ -23,7 +23,14 @@ chatnet
 │   ├── logs [--limit LIMIT] [--status STATUS] [--incident-id INCIDENT-ID] [--json-output]  # Read retained private recovery events; never inspect hardware.
 │   └── run [--execute] [--json-output]  # Plan a recovery, or execute it with safety and budget checks.
 ├── services [--chromium-url CHROMIUM-URL] [--chromium-token CHROMIUM-TOKEN] [--chromedriver-url CHROMEDRIVER-URL] [--playwright-url PLAYWRIGHT-URL] [--timeout TIMEOUT]  # Check browser services; sends requests and redacts Chromium tokens.
-└── ssh [--input INPUT-FILE] [--network NETWORK] [--port PORT] [--concurrency CONCURRENCY] [--output OUTPUT]  # Scan TCP ports; sends network traffic and may write --output.
+├── ssh [--input INPUT-FILE] [--network NETWORK] [--port PORT] [--concurrency CONCURRENCY] [--output OUTPUT]  # Scan TCP ports; sends network traffic and may write --output.
+└── wifi  # Scoped wireless observation and offline candidate verification.
+    ├── candidates [--ssid SSIDS] [--wordlist WORDLIST] [--output-dir OUTPUT-DIR] [--limit LIMIT]  # Prepare bounded guesses from SSID variants and a local wordlist.
+    ├── observe [--interface INTERFACE] [--target-ssid TARGET-SSIDS] [--duration DURATION] [--monitor] [--output-dir OUTPUT-DIR] [--max-packets MAX-PACKETS] [--max-bytes MAX-BYTES]  # Observe bounded scoped traffic without active disconnection.
+    ├── radio  # Inspect or explicitly retune a supported local wireless radio.
+    │   ├── channel [--interface INTERFACE] [--channel CHANNEL] [--allow-disassociate] [--state-dir STATE-DIR]  # Retune a radio, interrupting association without guaranteed restoration.
+    │   └── status [--interface INTERFACE] [--state-dir STATE-DIR]  # Read the current radio status without changing association.
+    └── verify [--hashcat HASHCAT] [--hashes HASHES] [--candidates CANDIDATE-FILE] [--ssid SSID] [--bssid BSSID] [--runtime RUNTIME] [--state-dir STATE-DIR] [--device DEVICE] [--backend BACKEND]  # Verify scoped existing hc22000 records; never authenticate online.
 ```
 
 ## Brief tree
@@ -47,13 +54,20 @@ chatnet
 │   ├── logs  # Read retained private recovery events; never inspect hardware.
 │   └── run  # Plan a recovery, or execute it with safety and budget checks.
 ├── services  # Check browser services; sends requests and redacts Chromium tokens.
-└── ssh  # Scan TCP ports; sends network traffic and may write --output.
+├── ssh  # Scan TCP ports; sends network traffic and may write --output.
+└── wifi  # Scoped wireless observation and offline candidate verification.
+    ├── candidates  # Prepare bounded guesses from SSID variants and a local wordlist.
+    ├── observe  # Observe bounded scoped traffic without active disconnection.
+    ├── radio  # Inspect or explicitly retune a supported local wireless radio.
+    │   ├── channel  # Retune a radio, interrupting association without guaranteed restoration.
+    │   └── status  # Read the current radio status without changing association.
+    └── verify  # Verify scoped existing hc22000 records; never authenticate online.
 ```
 
 ## Acceptance checklist
 
 - `chatnet --help` must expose `--tree` and `--tree-brief`.
-- `chatnet --tree` must list `ping`, `ssh`, `links`, `services`, nested `proxy serve/check/autostart print/install`, and `recovery check/logs/run`.
+- `chatnet --tree` must list `ping`, `ssh`, `links`, `services`, nested `proxy serve/check/autostart print/install`, `recovery check/logs/run`, and `wifi candidates/verify/observe/radio`.
 - `chatnet --tree-brief` must retain the same commands and purpose summaries while omitting signatures.
 - The output must not contain the migrated `ecnu` application commands or the scaffold `hello` command.
 - Passwords and tokens may appear only as option names; values must never enter tree output or runtime summaries.

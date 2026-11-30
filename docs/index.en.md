@@ -19,3 +19,4 @@ The full tree includes signatures; the brief tree keeps the same registered comm
 ## Documentation
 
 - [CLI Tree](cli-tree.md): registered command tree, acceptance checks, and update rules.
+- [Wi-Fi helpers](wifi.md): scoped inputs, runtime limits, private state, and radio operation boundaries.

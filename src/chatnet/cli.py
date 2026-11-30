@@ -24,6 +24,7 @@ from chatnet import __version__
 from chatnet.link_check import check_service_url, check_urls, collect_urls
 from chatnet.scanner import ping_scan, port_scan
 from chatnet.service_urls import append_token, ensure_path
+from chatnet.wifi_cli import wifi
 
 
 @click.group(name="chatnet")
@@ -275,6 +276,9 @@ _PROXY_SERVICE_SCHEMA = CommandSchema(
 
 def _resolve_inputs(schema: CommandSchema, provided: dict[str, object], interactive: bool | None, usage: str) -> dict[str, object]:
     return resolve_command_inputs(schema=schema, provided=provided, interactive=interactive, usage=usage)
+
+
+main.add_command(wifi)
 
 
 @main.group(name="proxy")
