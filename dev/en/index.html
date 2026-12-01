@@ -12,7 +12,7 @@
       
       
       
-        <link rel="next" href="cli-tree/">
+        <link rel="next" href="quickstart/">
       
       
       <link rel="icon" href="../assets/images/favicon.png">
@@ -294,18 +294,9 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#common-entrypoints" class="md-nav__link">
+  <a href="#documentation-map" class="md-nav__link">
     <span class="md-ellipsis">
-      Common entrypoints
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#documentation" class="md-nav__link">
-    <span class="md-ellipsis">
-      Documentation
+      Documentation map
     </span>
   </a>
   
@@ -314,6 +305,147 @@
     </ul>
   
 </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Quickstart
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    Wireless Networks
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            Wireless Networks
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="wifi-management/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Wi-Fi Management
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="wifi/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Observation and Offline Verification
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="recovery/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Offline Recovery
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
       
     </li>
   
@@ -339,10 +471,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
         
           
-          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
             
   
   
@@ -355,8 +487,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
             <span class="md-nav__icon md-icon"></span>
             Commands and Interfaces
           </label>
@@ -392,12 +524,35 @@
   
   
     <li class="md-nav__item">
-      <a href="recovery/" class="md-nav__link">
+      <a href="capabilities/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
-    Offline Recovery
+    Capabilities and Interfaces
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Python APIs
     
   </span>
   
@@ -442,18 +597,9 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#common-entrypoints" class="md-nav__link">
+  <a href="#documentation-map" class="md-nav__link">
     <span class="md-ellipsis">
-      Common entrypoints
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#documentation" class="md-nav__link">
-    <span class="md-ellipsis">
-      Documentation
+      Documentation map
     </span>
   </a>
   
@@ -479,20 +625,60 @@
 
 
 <h1 id="chatnet">ChatNet</h1>
-<p>ChatNet provides generic ChatArch network and portal helper primitives: ping/TCP scans, URL collection and checks, browser-service health checks, service URL helpers, browser-like session/cookie state, and non-sudo explicit forward proxy helpers.</p>
-<p>Application-level ECNU portal logic belongs in <code>ChatECNU</code>; ChatNet stays application-neutral.</p>
-<h2 id="common-entrypoints">Common entrypoints</h2>
+<p>Manage Wi-Fi, diagnose connections, check links and services, or reuse networking APIs from Python. ChatNet provides a common interface while the operating system performs wireless connections.</p>
+<div class="grid cards">
+<ul>
+<li>
+<p><strong>Manage Wi-Fi connections</strong></p>
+<p>Inspect capabilities, interfaces, scans and saved profiles, then connect with known credentials.</p>
+<p><a href="wifi-management/">Management guide</a></p>
+</li>
+<li>
+<p><strong>Check environment requirements</strong></p>
+<p>Separate Python dependencies, OS backends, permissions, hardware and optional compute tools.</p>
+<p><a href="capabilities/">Capabilities and interfaces</a></p>
+</li>
+<li>
+<p><strong>Choose an operation</strong></p>
+<p>Start with status, a saved connection, link checks or recovery diagnostics.</p>
+<p><a href="quickstart/">Quickstart</a></p>
+</li>
+<li>
+<p><strong>Observe and verify offline</strong></p>
+<p>Receive scoped traffic within a budget or verify existing hc22000 records.</p>
+<p><a href="wifi/">Separate workflow guide</a></p>
+</li>
+</ul>
+</div>
+<h2 id="documentation-map">Documentation map</h2>
+<table>
+<thead>
+<tr>
+<th>Entry</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="cli-tree/">CLI tree</a></td>
+<td>Registered full and brief trees, command groups and side effects</td>
+</tr>
+<tr>
+<td><a href="api/">Python APIs</a></td>
+<td>Reusable functions, results and errors</td>
+</tr>
+<tr>
+<td><a href="recovery/">Offline network recovery</a></td>
+<td>Guarded one-shot Linux recovery, budgets and private events</td>
+</tr>
+</tbody>
+</table>
 <div class="highlight"><pre><span></span><code>chatnet<span class="w"> </span>--help
 chatnet<span class="w"> </span>--tree
 chatnet<span class="w"> </span>--tree-brief
-chatnet<span class="w"> </span>links<span class="w"> </span>--url<span class="w"> </span>https://example.com
-chatnet<span class="w"> </span>proxy<span class="w"> </span>autostart<span class="w"> </span>print<span class="w"> </span>--bind<span class="w"> </span><span class="m">0</span>.0.0.0<span class="w"> </span>--port<span class="w"> </span><span class="m">18080</span><span class="w"> </span>--allow-cidr<span class="w"> </span><span class="m">172</span>.23.0.0/16<span class="w"> </span>--user<span class="w"> </span>chatnet
+chatnet<span class="w"> </span>wifi<span class="w"> </span>capabilities
 </code></pre></div>
-<p>The full tree includes signatures; the brief tree keeps the same registered commands and purpose summaries. Both use ChatStyle's shared renderer and never print password or token values.</p>
-<h2 id="documentation">Documentation</h2>
-<ul>
-<li><a href="cli-tree/">CLI Tree</a>: registered command tree, acceptance checks, and update rules.</li>
-</ul>
+<p>Normal Wi-Fi management needs neither Hashcat nor monitor mode. Scans may transmit probes and a connection may replace the current wireless association. Association does not prove Internet access. Missing hardware, backends or permissions are capability failures, not evidence of an incorrect passphrase.</p>
 
 
 

@@ -2,44 +2,114 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
     <url>
         <loc>https://arch.gh.wzhecnu.cn/ChatNet/dev/</loc>
-        <lastmod>2026-10-14</lastmod>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="zh" href="https://arch.gh.wzhecnu.cn/ChatNet/dev/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://arch.gh.wzhecnu.cn/ChatNet/deven/"/>
     </url>
     <url>
+        <loc>https://arch.gh.wzhecnu.cn/ChatNet/dev/api/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://arch.gh.wzhecnu.cn/ChatNet/dev/api/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://arch.gh.wzhecnu.cn/ChatNet/deven/api/"/>
+    </url>
+    <url>
+        <loc>https://arch.gh.wzhecnu.cn/ChatNet/dev/capabilities/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://arch.gh.wzhecnu.cn/ChatNet/dev/capabilities/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://arch.gh.wzhecnu.cn/ChatNet/deven/capabilities/"/>
+    </url>
+    <url>
         <loc>https://arch.gh.wzhecnu.cn/ChatNet/dev/cli-tree/</loc>
-        <lastmod>2026-10-14</lastmod>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="zh" href="https://arch.gh.wzhecnu.cn/ChatNet/dev/cli-tree/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://arch.gh.wzhecnu.cn/ChatNet/deven/cli-tree/"/>
     </url>
     <url>
+        <loc>https://arch.gh.wzhecnu.cn/ChatNet/dev/quickstart/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://arch.gh.wzhecnu.cn/ChatNet/dev/quickstart/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://arch.gh.wzhecnu.cn/ChatNet/deven/quickstart/"/>
+    </url>
+    <url>
         <loc>https://arch.gh.wzhecnu.cn/ChatNet/dev/recovery/</loc>
-        <lastmod>2026-10-14</lastmod>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="zh" href="https://arch.gh.wzhecnu.cn/ChatNet/dev/recovery/"/>
         <xhtml:link rel="alternate" hreflang="en" href="https://arch.gh.wzhecnu.cn/ChatNet/deven/recovery/"/>
     </url>
     <url>
+        <loc>https://arch.gh.wzhecnu.cn/ChatNet/dev/wifi-management/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://arch.gh.wzhecnu.cn/ChatNet/dev/wifi-management/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://arch.gh.wzhecnu.cn/ChatNet/deven/wifi-management/"/>
+    </url>
+    <url>
+        <loc>https://arch.gh.wzhecnu.cn/ChatNet/dev/wifi/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://arch.gh.wzhecnu.cn/ChatNet/dev/wifi/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://arch.gh.wzhecnu.cn/ChatNet/deven/wifi/"/>
+    </url>
+    <url>
         <loc>https://arch.gh.wzhecnu.cn/ChatNet/dev/en/</loc>
-        <lastmod>2026-10-14</lastmod>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://arch.gh.wzhecnu.cn/ChatNet/dev/en/"/>
         <xhtml:link rel="alternate" hreflang="zh" href="https://arch.gh.wzhecnu.cn/ChatNet/dev"/>
     </url>
     <url>
+        <loc>https://arch.gh.wzhecnu.cn/ChatNet/dev/en/api/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://arch.gh.wzhecnu.cn/ChatNet/dev/en/api/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://arch.gh.wzhecnu.cn/ChatNet/devapi/"/>
+    </url>
+    <url>
+        <loc>https://arch.gh.wzhecnu.cn/ChatNet/dev/en/capabilities/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://arch.gh.wzhecnu.cn/ChatNet/dev/en/capabilities/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://arch.gh.wzhecnu.cn/ChatNet/devcapabilities/"/>
+    </url>
+    <url>
         <loc>https://arch.gh.wzhecnu.cn/ChatNet/dev/en/cli-tree/</loc>
-        <lastmod>2026-10-14</lastmod>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://arch.gh.wzhecnu.cn/ChatNet/dev/en/cli-tree/"/>
         <xhtml:link rel="alternate" hreflang="zh" href="https://arch.gh.wzhecnu.cn/ChatNet/devcli-tree/"/>
     </url>
     <url>
+        <loc>https://arch.gh.wzhecnu.cn/ChatNet/dev/en/quickstart/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://arch.gh.wzhecnu.cn/ChatNet/dev/en/quickstart/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://arch.gh.wzhecnu.cn/ChatNet/devquickstart/"/>
+    </url>
+    <url>
         <loc>https://arch.gh.wzhecnu.cn/ChatNet/dev/en/recovery/</loc>
-        <lastmod>2026-10-14</lastmod>
+        <lastmod>2026-12-01</lastmod>
         <changefreq>daily</changefreq>
         <xhtml:link rel="alternate" hreflang="en" href="https://arch.gh.wzhecnu.cn/ChatNet/dev/en/recovery/"/>
         <xhtml:link rel="alternate" hreflang="zh" href="https://arch.gh.wzhecnu.cn/ChatNet/devrecovery/"/>
+    </url>
+    <url>
+        <loc>https://arch.gh.wzhecnu.cn/ChatNet/dev/en/wifi-management/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://arch.gh.wzhecnu.cn/ChatNet/dev/en/wifi-management/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://arch.gh.wzhecnu.cn/ChatNet/devwifi-management/"/>
+    </url>
+    <url>
+        <loc>https://arch.gh.wzhecnu.cn/ChatNet/dev/en/wifi/</loc>
+        <lastmod>2026-12-01</lastmod>
+        <changefreq>daily</changefreq>
+        <xhtml:link rel="alternate" hreflang="en" href="https://arch.gh.wzhecnu.cn/ChatNet/dev/en/wifi/"/>
+        <xhtml:link rel="alternate" hreflang="zh" href="https://arch.gh.wzhecnu.cn/ChatNet/devwifi/"/>
     </url>
 </urlset>
