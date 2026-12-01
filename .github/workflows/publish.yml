@@ -126,6 +126,8 @@ jobs:
           chatnet --version
           chatnet --tree
           chatnet --tree-brief
+          chatnet wifi --help
+          chatnet wifi capabilities
           chatnet recovery logs --json-output --limit 5
           python - <<'PY'
           from importlib import metadata

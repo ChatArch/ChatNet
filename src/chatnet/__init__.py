@@ -7,6 +7,10 @@ from chatnet.forward_proxy_service import ForwardProxyServiceConfig, install_sys
 from chatnet.link_check import LinkCheckResult, ServiceCheckResult
 from chatnet.scanner import check_port, ping_host, ping_scan, port_scan
 from chatnet.service_urls import append_token, ensure_path
+from chatnet.wifi_manage import (
+    connect_wifi, disconnect_wifi, list_wifi_interfaces, list_wifi_profiles,
+    scan_wifi, wifi_capabilities, wifi_status,
+)
 
 __all__ = [
     "__version__",
@@ -28,6 +32,13 @@ __all__ = [
     "render_systemd_user_unit",
     "serve_forward_proxy",
     "ServiceCheckResult",
+    "connect_wifi",
+    "disconnect_wifi",
+    "list_wifi_interfaces",
+    "list_wifi_profiles",
+    "scan_wifi",
+    "wifi_capabilities",
+    "wifi_status",
 ]
 
-__version__ = "0.2.5"
+__version__ = "0.2.6"

@@ -3,15 +3,143 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+import sys
+import signal
+import threading
 
 import click
+from chatstyle import CommandField, CommandSchema, add_interactive_option, resolve_command_inputs
 
 from chatnet.wifi_audit import build_candidates, verify_candidates
+from chatnet.wifi_common import WifiError
+from chatnet import wifi_manage
 
 
 @click.group(name="wifi")
-def wifi() -> None:
-    """Scoped wireless observation and offline candidate verification."""
+@click.pass_context
+def wifi(context: click.Context) -> None:
+    """Manage system Wi-Fi, observe scoped traffic and verify offline candidates."""
+    # Scope signal handling to the CLI context, never to imported Python APIs.
+    if threading.current_thread() is threading.main_thread():
+        previous = signal.getsignal(signal.SIGTERM)
+
+        def terminate(signum, _frame):
+            raise SystemExit(128 + signum)
+
+        signal.signal(signal.SIGTERM, terminate)
+        context.call_on_close(lambda: signal.signal(signal.SIGTERM, previous))
+
+
+def _management_error(error: WifiError) -> click.ClickException:
+    message = "%s: %s" % (error.code, error)
+    if getattr(error, "created_profile_cleanup_failed", False):
+        import uuid
+        try:
+            identifier = str(uuid.UUID(str(getattr(error, "created_profile_uuid", ""))))
+        except ValueError:
+            identifier = "unknown"
+        message += "; temporary profile cleanup is incomplete; inspect profile UUID " + identifier
+    return click.ClickException(message)
+
+
+def _management_call(operation, *args, **kwargs):
+    try:
+        result = operation(*args, **kwargs)
+    except WifiError as error:
+        raise _management_error(error) from None
+    click.echo(json.dumps(result, ensure_ascii=False))
+    return result
+
+
+@wifi.command(name="capabilities")
+def capabilities() -> None:
+    """Describe OS backends and requirements; no downloads or network changes."""
+    _management_call(wifi_manage.wifi_capabilities)
+
+
+@wifi.command(name="interfaces")
+def interfaces() -> None:
+    """List wireless interfaces without reading credentials."""
+    _management_call(wifi_manage.list_wifi_interfaces)
+
+
+@wifi.command(name="status")
+@click.option("--interface", default=None, help="Wireless interface; auto-select only when exactly one exists.")
+def status(interface: str | None) -> None:
+    """Read association status; does not test Internet access."""
+    _management_call(wifi_manage.wifi_status, interface)
+
+
+@wifi.command(name="scan")
+@click.option("--interface", default=None)
+@click.option("--ssid", default=None, help="Optional exact SSID filter.")
+def scan(interface: str | None, ssid: str | None) -> None:
+    """Request a system Wi-Fi scan; may transmit probe requests."""
+    _management_call(wifi_manage.scan_wifi, interface, ssid=ssid)
+
+
+@wifi.command(name="profiles")
+@click.option("--interface", default=None)
+def profiles(interface: str | None) -> None:
+    """List saved network metadata, never saved passwords."""
+    _management_call(wifi_manage.list_wifi_profiles, interface)
+
+
+@wifi.command(name="connect")
+@click.option("--interface", default=None)
+@click.option("--ssid", default=None, help="Exact network name; exclusive with --profile.")
+@click.option("--profile", default=None, help="System-saved profile name or UUID; uses existing credentials.")
+@click.option("--bssid", default=None, help="Optional exact AP MAC for an SSID connection.")
+@click.option("--password-stdin", is_flag=True, help="Read one passphrase line from stdin; never put a password in argv.")
+@click.option("--open", "open_network", is_flag=True, help="Explicitly select an unencrypted network.")
+@click.option("--timeout", default=30, show_default=True, type=click.IntRange(1,120))
+@add_interactive_option
+def connect(interface: str | None, ssid: str | None, profile: str | None,
+            bssid: str | None, password_stdin: bool, open_network: bool,
+            timeout: int, interactive: bool | None) -> None:
+    """Connect one network; may interrupt Wi-Fi and uses the OS credential path."""
+    if (ssid is None) == (profile is None):
+        raise click.UsageError("Provide exactly one --ssid or --profile")
+    password = None
+    if password_stdin:
+        if profile is not None or open_network:
+            raise click.UsageError("--password-stdin requires an SSID and cannot be combined with --profile or --open")
+        if sys.stdin.isatty():
+            raise click.UsageError("--password-stdin expects redirected input; use interactive connection for a hidden prompt")
+        password = sys.stdin.readline(1030)
+        if len(password) >= 1030:
+            raise click.UsageError("Passphrase input exceeds its size limit")
+        password = password.removesuffix("\n").removesuffix("\r")
+    arguments = dict(ssid=ssid, profile=profile, password=password, bssid=bssid,
+                     timeout=timeout, open_network=open_network)
+    try:
+        try:
+            result = wifi_manage.connect_wifi(interface, **arguments)
+        except WifiError as error:
+            if error.code != "credentials_required" or profile is not None or password_stdin or open_network:
+                raise
+            schema = CommandSchema(name="chatnet wifi connect", fields=(
+                CommandField("password", "Wi-Fi passphrase", required=True, sensitive=True,
+                             missing_message="A passphrase is required; use an interactive terminal or --password-stdin"),))
+            values = resolve_command_inputs(schema=schema, provided={}, interactive=interactive,
+                                             usage="chatnet wifi connect --ssid NAME [--password-stdin]")
+            arguments["password"] = values["password"]
+            result = wifi_manage.connect_wifi(interface, **arguments)
+    except WifiError as error:
+        raise _management_error(error) from None
+    click.echo(json.dumps(result, ensure_ascii=False))
+    if result.get("status") not in {"connected", "already_connected"}:
+        raise click.exceptions.Exit(2)
+
+
+@wifi.command(name="disconnect")
+@click.option("--interface", required=True, help="Explicit wireless interface to disconnect.")
+@click.option("--timeout", default=15, show_default=True, type=click.IntRange(1,120))
+def disconnect(interface: str, timeout: int) -> None:
+    """Disconnect this Wi-Fi interface while retaining its saved profiles."""
+    result = _management_call(wifi_manage.disconnect_wifi, interface, timeout=timeout)
+    if result.get("status") not in {"disconnected", "already_disconnected"}:
+        raise click.exceptions.Exit(2)
 
 
 @wifi.command(name="candidates")
