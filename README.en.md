@@ -1,16 +1,46 @@
 # ChatNet
 
-ChatNet is the ChatArch generic network helper package. ECNU-specific portal automation has moved to `ChatECNU`.
+ChatNet is the generic ChatArch networking package for Wi-Fi connection management, network diagnostics, link checks, explicit proxies and reusable portal-session helpers.
 
-Current generic helpers include ping/port scanning, URL/link checking, browser-service health checks, service URL helpers, browser-like session state, cookie persistence, simple HTML table parsing, request/curl preview helpers, non-sudo explicit forward proxy serving/checking/user autostart for trusted LAN clients, and ChatEnv metadata for `CHATNET_PROXY_*` defaults.
+[Documentation](https://arch.gh.wzhecnu.cn/ChatNet/en/) · [Chinese](README.md) · [Quickstart](docs/quickstart.en.md) · [CLI tree](docs/cli-tree.en.md)
 
+## Choose a task
 
-## Offline recovery
+| Task | Guide | Boundary |
+| --- | --- | --- |
+| Inspect Wi-Fi, scan and connect | [Wi-Fi management](docs/wifi-management.en.md) | macOS CoreWLAN or Linux NetworkManager; use system credentials or controlled input |
+| Check platform and permission requirements | [Capabilities and interfaces](docs/capabilities.en.md) | A Python installation does not provide wireless hardware or OS authorization |
+| Observe scoped traffic or verify existing offline records | [Observation and offline verification](docs/wifi.en.md) | Optional features, separate from normal connection management |
+| Diagnose and recover a Linux connection | [Offline network recovery](docs/recovery.en.md) | Explicit one-shot recovery with identity, management-path and budget guards |
+| Check links, ports and services or use a proxy | [Quickstart](docs/quickstart.en.md) | Generic helpers; application-specific portal logic belongs in higher-level packages |
 
-On Linux with NetworkManager, use `chatnet recovery check`, `chatnet recovery run --execute --json-output`, and `chatnet recovery logs`. Native private events include timestamps, incident identity, and stage outcomes. Hardware settings and thresholds come from ChatEnv, not daily CLI arguments. Runtime state stays under `CHATARCH_HOME`; recovery needs no source checkout or downloads.
+## Install and inspect
 
-See [offline recovery](docs/recovery.en.md) for permissions, finite log retention, and persistent retry limits. Missing-interface fallback requires a previously cached kernel device/driver identity that is still verifiable, an unchanged connection, and an independent physical Ethernet rescue path. Loss of the `DRIVER` binding field alone does not invalidate the same device; old caches migrate only after exact verification. After module load, the original device must be bound and expose the target wireless interface. No background watcher is started. Recovery is mitigation, not proof that the hardware fault is fixed.
+```sh
+python -m pip install ChatNet
+chatnet --help
+chatnet --tree
+chatnet --tree-brief
+chatnet wifi capabilities
+chatnet wifi interfaces
+```
 
-## CLI Tree
+`chatnet --tree` includes parameter signatures; `chatnet --tree-brief` retains the same commands and descriptions without signatures. Both are generated from the registered CLI through ChatStyle. Capability checks neither download components nor change network state. Inspect `available` and the reported limitations when a supported backend is absent.
 
-Run `chatnet --tree` for the registered command surface with signatures or `chatnet --tree-brief` for the same nodes without signatures. Both views use ChatStyle's shared renderer and never include secret values.
+Normal Wi-Fi management needs neither Hashcat nor a monitor-mode adapter. macOS uses system CoreWLAN and requires a Swift toolchain for the first helper build. Linux requires a running NetworkManager service and `nmcli`. Location authorization, system policy, hardware and drivers may limit results. ChatNet does not install drivers, replace the networking stack or enable a new daemon.
+
+## Connections and credentials
+
+Use `wifi profiles` to select a saved configuration, then `wifi connect --profile` to reuse its system-managed credentials. Supply a new passphrase through a hidden prompt or `--password-stdin`; there is no plaintext password argument. Connecting or disconnecting affects the selected wireless interface. Association status does not prove Internet access. New Linux profiles are session-only, do not autoconnect and do not save passphrases.
+
+ChatNet-owned runtime state uses `$CHATARCH_HOME`, falling back to `~/.chatarch`. Existing profiles and keychain entries remain OS-managed. Proxy configuration continues to use the ChatEnv `ChatNet` schema. Normal JSON and documentation never contain passwords or tokens.
+
+## Development and APIs
+
+```sh
+python -m pip install -e ".[dev,docs]"
+python -m pytest -q
+mkdocs build --strict
+```
+
+[Python APIs](docs/api.en.md) expose reusable operations without shelling out to the CLI. Application-specific campus portal logic belongs in higher-level packages such as `ChatECNU`; ChatNet stays application-neutral.

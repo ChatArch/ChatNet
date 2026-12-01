@@ -1,53 +1,46 @@
 # ChatNet
 
-ChatNet is the ChatArch generic network helper package. It owns reusable network and portal/session helpers such as:
+ChatNet 是 ChatArch 的通用网络工具包，提供 Wi-Fi 连接管理、网络诊断、链接检查、显式代理和可复用的门户会话接口。
 
-- ICMP ping scanning and TCP port scanning;
-- URL collection and link checking;
-- browser/chromedriver/playwright service URL health checks;
-- service URL helpers such as `append_token()` and `ensure_path()`;
-- browser-like `requests.Session` setup with common headers;
-- state-file backed cookie persistence;
-- cookie header parsing/export;
-- simple HTML table parsing helpers;
-- safe request-spec / curl-preview generation for dry-run workflows;
-- non-sudo explicit forward proxy serving, checking, and user autostart for trusted LAN clients.
+[文档站](https://arch.gh.wzhecnu.cn/ChatNet/) · [英文版](README.en.md) · [快速开始](docs/quickstart.md) · [CLI 树](docs/cli-tree.md)
 
-Application-level campus portal logic belongs in packages such as `ChatECNU`, which depends on ChatNet for generic network and portal helpers.
+## 按任务选择
 
-## Quick start
+| 需要完成的事 | 入口 | 边界 |
+| --- | --- | --- |
+| 查看无线能力、扫描、连接已有网络 | [Wi-Fi 管理](docs/wifi-management.md) | macOS CoreWLAN 或 Linux NetworkManager；凭据由系统或受控输入提供 |
+| 查看工具、平台和权限要求 | [能力与接口](docs/capabilities.md) | 安装 Python 包不等于具备无线硬件或系统授权 |
+| 观察授权网络、验证已有离线材料 | [观测与离线验证](docs/wifi.md) | 独立的可选功能，不是普通连接的前置步骤 |
+| 诊断并受控恢复 Linux 网络 | [离线网络恢复](docs/recovery.md) | 显式单次恢复，受身份、管理路径和预算约束 |
+| 检查链接、端口与服务，使用代理 | [快速开始](docs/quickstart.md) | 保留通用网络工具；应用专用门户业务由上层包承担 |
 
-```bash
-pip install -e ".[dev]"
+## 安装与查看
+
+```sh
+python -m pip install ChatNet
 chatnet --help
 chatnet --tree
 chatnet --tree-brief
-chatnet links --url https://example.com
-CHATNET_PROXY_PASSWORD='<password>' chatnet proxy serve --bind 0.0.0.0 --port 18080 --allow-cidr 172.23.0.0/16 --user chatnet
-CHATNET_PROXY_PASSWORD='<password>' chatnet proxy check --proxy-url http://127.0.0.1:18080 --user chatnet
-chatnet proxy autostart print --bind 0.0.0.0 --port 18080 --allow-cidr 172.23.0.0/16 --user chatnet
-chatenv status -t chatnet --detail
+chatnet wifi capabilities
+chatnet wifi interfaces
+```
+
+`chatnet --tree` 包含参数签名，`chatnet --tree-brief` 保留相同节点和说明；二者均由 ChatStyle 从真实注册表生成。能力检查不下载组件、不修改网络。没有受支持后端时，查看返回的 `available` 和限制说明。
+
+普通 Wi-Fi 管理不需要 Hashcat 或监控模式网卡。macOS 使用系统 CoreWLAN，首次构建辅助程序需要 Swift 工具链；Linux 需要已运行的 NetworkManager 和 `nmcli`。定位授权、系统策略及网卡/驱动能力可能限制结果。ChatNet 不安装驱动、替换网络栈或启用新的后台服务。
+
+## 连接与凭据
+
+先通过 `wifi profiles` 选择已有配置，再用 `wifi connect --profile` 复用系统凭据。新网络口令只通过隐藏交互或 `--password-stdin` 输入，不提供明文密码命令行参数。连接和断开会影响选定无线接口，状态回读不代表 Internet 已可用。Linux 新配置仅存于当前系统会话，不自动连接、不保存口令。
+
+ChatNet 自有运行态位于 `$CHATARCH_HOME`，未设置时使用 `~/.chatarch`；系统已有配置和钥匙串仍由操作系统维护。代理配置继续由 ChatEnv 的 `ChatNet` 配置类型管理。密码和令牌不进入普通 JSON 或文档。
+
+## 开发与接口
+
+```sh
+python -m pip install -e ".[dev,docs]"
 python -m pytest -q
+mkdocs build --strict
 ```
 
-`chatnet --tree` renders the registered command surface with signatures through ChatStyle; `chatnet --tree-brief` renders the same nodes without signatures. Tree output names sensitive options but never contains their values.
-
-Proxy defaults can also come from ChatEnv under `$CHATARCH_HOME/envs/ChatNet/.env`:
-
-```bash
-CHATNET_PROXY_BIND='127.0.0.1'
-CHATNET_PROXY_PORT='18080'
-CHATNET_PROXY_ALLOW_CIDR='127.0.0.0/8'
-CHATNET_PROXY_USER='chatnet'
-CHATNET_PROXY_PASSWORD='<password>'
-```
-
-## 离线网络恢复
-
-Linux + NetworkManager 可使用 `chatnet recovery check` 诊断、`chatnet recovery run --execute --json-output` 受控恢复，并用 `chatnet recovery logs` 读取带时间、incident 和阶段结果的私有持久事件。设备信息和阈值由 ChatEnv 管理，不放进日常命令参数。运行态遵循 `CHATARCH_HOME`，不依赖项目目录或联网下载。
-
-参见 [离线网络恢复](docs/recovery.md)，包括权限、冷却、有限日志保留和持久化恢复预算。接口消失回退只接受先前缓存且当前仍可核验的内核设备/驱动身份、未改变的连接以及独立物理有线救援路径；同一设备的 `DRIVER` 绑定字段消失不会单独阻止核验，旧缓存须精确核验后迁移。模块加载后还须确认原设备已绑定并出现目标无线接口。不满足任一条件便停止。只提供一次性恢复，不启用后台监控。恢复是缓解措施，不等于修复硬件根因。
-
-## Boundary
-
-ChatNet should stay application-neutral. ECNU login, visitor management, ECNU-specific ChatEnv schema, and ECNU CAPTCHA behavior belong in `ChatECNU`, not in ChatNet.
+[Python 接口](docs/api.md) 可直接复用管理与诊断函数，无需从 Python 再启动 CLI。应用层校园门户逻辑属于 `ChatECNU` 等上层包，ChatNet 保持应用无关。

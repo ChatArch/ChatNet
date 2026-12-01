@@ -30,8 +30,14 @@ plugins:
           site_name: ChatNet Documentation
           nav_translations:
             首页: Home
+            快速开始: Quickstart
+            无线网络: Wireless Networks
+            Wi-Fi 管理: Wi-Fi Management
+            观测与离线验证: Observation and Offline Verification
             命令与接口: Commands and Interfaces
             CLI 树: CLI Tree
+            能力与接口: Capabilities and Interfaces
+            Python 接口: Python APIs
             离线网络恢复: Offline Recovery
 markdown_extensions:
   - admonition
@@ -44,6 +50,12 @@ markdown_extensions:
       emoji_generator: !!python/name:material.extensions.emoji.to_svg
 nav:
   - 首页: index.md
+  - 快速开始: quickstart.md
+  - 无线网络:
+      - Wi-Fi 管理: wifi-management.md
+      - 观测与离线验证: wifi.md
+      - 离线网络恢复: recovery.md
   - 命令与接口:
       - CLI 树: cli-tree.md
-      - 离线网络恢复: recovery.md
+      - 能力与接口: capabilities.md
+      - Python 接口: api.md

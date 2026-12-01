@@ -1,21 +1,48 @@
 # ChatNet
 
-ChatNet 提供 ChatArch 通用网络/门户 helper：ping/TCP 扫描、URL 收集和检查、浏览器服务健康检查、服务 URL 处理、浏览器式 session/cookie 状态，以及非 sudo 显式 forward proxy 服务。
+管理 Wi-Fi、诊断连接、检查链接和服务，或在 Python 中复用网络接口。ChatNet 统一操作入口，实际无线连接由操作系统执行。
 
-ECNU 这类应用层门户逻辑属于 `ChatECNU`；ChatNet 只保留应用无关的网络基础能力。
+<div class="grid cards" markdown>
 
-## 常用入口
+- **连接与管理 Wi-Fi**
 
-```bash
+    查看能力、接口、扫描和已保存配置，使用已知凭据连接。
+
+    [开始管理](wifi-management.md)
+
+- **先确认环境条件**
+
+    区分 Python 依赖、系统后端、权限、硬件与可选计算工具。
+
+    [能力与接口](capabilities.md)
+
+- **选择一个操作**
+
+    从查看状态、连接配置、检查链接或诊断恢复中选择入口。
+
+    [快速开始](quickstart.md)
+
+- **观测与离线验证**
+
+    在有界授权范围内接收流量，或验证已有 hc22000 材料。
+
+    [独立操作指南](wifi.md)
+
+</div>
+
+## 文档地图
+
+| 入口 | 内容 |
+| --- | --- |
+| [CLI 树](cli-tree.md) | 真实完整树、简版树、命令分组与副作用 |
+| [Python 接口](api.md) | 可复用函数、结果与异常契约 |
+| [离线网络恢复](recovery.md) | Linux 受控单次恢复、预算和私有事件 |
+
+```sh
 chatnet --help
 chatnet --tree
 chatnet --tree-brief
-chatnet links --url https://example.com
-chatnet proxy autostart print --bind 0.0.0.0 --port 18080 --allow-cidr 172.23.0.0/16 --user chatnet
+chatnet wifi capabilities
 ```
 
-完整树包含参数签名，简版树保留相同注册命令和用途说明。两者都由 ChatStyle 共享渲染器生成，不输出密码或 token 值。
-
-## 文档入口
-
-- [CLI 树](cli-tree.md)：真实注册命令树、验收条目和更新规则。
+普通 Wi-Fi 管理不需要 Hashcat 或监控模式。扫描可能发送探测请求，连接可能切换当前无线网络；已关联不等于 Internet 可达。缺少硬件、系统后端或权限时应查看能力结果，不将其解释为口令错误。

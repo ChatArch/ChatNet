@@ -30,6 +30,8 @@ jobs:
           chatnet --version
           chatnet --tree
           chatnet --tree-brief
+          chatnet wifi --help
+          chatnet wifi capabilities
       - run: python -m build
       - run: python -m twine check dist/*
       - name: Verify built wheel CLI contract
@@ -41,6 +43,8 @@ jobs:
             "$RUNNER_TEMP/chatnet-wheel/bin/chatnet" --version
             "$RUNNER_TEMP/chatnet-wheel/bin/chatnet" --tree
             "$RUNNER_TEMP/chatnet-wheel/bin/chatnet" --tree-brief
+            "$RUNNER_TEMP/chatnet-wheel/bin/chatnet" wifi --help
+            "$RUNNER_TEMP/chatnet-wheel/bin/chatnet" wifi capabilities
           )
       - name: Verify built wheel recovery assets
         run: |
