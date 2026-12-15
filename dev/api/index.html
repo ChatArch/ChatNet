@@ -287,6 +287,28 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../tplogin/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    TP-Link 路由器
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
     
     
     
@@ -301,10 +323,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
         
           
-          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
             
   
   
@@ -317,8 +339,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
             <span class="md-nav__icon md-icon"></span>
             无线网络
           </label>
@@ -422,10 +444,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
         
           
-          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
             
   
   
@@ -438,8 +460,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_4">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
             <span class="md-nav__icon md-icon"></span>
             命令与接口
           </label>
@@ -557,6 +579,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#tplogin" class="md-nav__link">
+    <span class="md-ellipsis">
+      TP-Link 路由器
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#_1" class="md-nav__link">
     <span class="md-ellipsis">
       独立的观测与离线接口
@@ -620,6 +651,15 @@
   <a href="#wi-fi" class="md-nav__link">
     <span class="md-ellipsis">
       普通 Wi-Fi 管理
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tplogin" class="md-nav__link">
+    <span class="md-ellipsis">
+      TP-Link 路由器
     </span>
   </a>
   
@@ -727,6 +767,59 @@
 <p>函数返回字典，系统后端可附带不同状态字段；不要假定 macOS 一定能读取身份。错误使用 <code>WifiError.code</code> 分类。Python 调用者必须与 CLI 一样检查连接 <code>status</code>；函数返回 <code>association_unverified</code> 不会自动变成 Python 异常，CLI 会把它转为退出码 2。已连接不代表重新验证 <code>password</code>。</p>
 <p><code>password</code> 参数只接受调用者受控内存中的已知凭据。不要记录参数或自行捕获原始系统命令输出。<code>profile</code> 与新口令、BSSID、开放网络标志互斥；<a href="../wifi-management/">平台行为</a> 说明系统保存语义。</p>
 <p>CLI 已接入有界中断清理；库接口不改变宿主信号处理器，Python 调用者负责宿主生命周期。</p>
+<h2 id="tplogin">TP-Link 路由器</h2>
+<p><code>TPLogin()</code> 读取 <a href="../tplogin/">ChatEnv 的 TPLink 配置</a>。下面的示例读取 WAN 状态并预览一条映射，运行前请替换规则名和示例地址。</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">chatnet</span><span class="w"> </span><span class="kn">import</span> <span class="n">TPLogin</span>
+
+<span class="n">router</span> <span class="o">=</span> <span class="n">TPLogin</span><span class="p">()</span>
+<span class="n">wan_ip</span> <span class="o">=</span> <span class="n">router</span><span class="o">.</span><span class="n">get_wan_status</span><span class="p">()[</span><span class="s2">"ipaddr"</span><span class="p">]</span>
+<span class="n">preview</span> <span class="o">=</span> <span class="n">router</span><span class="o">.</span><span class="n">update_virtual_server</span><span class="p">(</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">"redirect_1"</span><span class="p">,</span>
+    <span class="n">src_port_start</span><span class="o">=</span><span class="mi">8443</span><span class="p">,</span>
+    <span class="n">src_port_end</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">dest_ip</span><span class="o">=</span><span class="s2">"192.0.2.30"</span><span class="p">,</span>
+    <span class="n">dest_port</span><span class="o">=</span><span class="mi">443</span><span class="p">,</span>
+    <span class="n">dry_run</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="k">if</span> <span class="n">preview</span><span class="p">[</span><span class="s2">"changed"</span><span class="p">]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">preview</span><span class="p">[</span><span class="s2">"before"</span><span class="p">],</span> <span class="n">preview</span><span class="p">[</span><span class="s2">"after"</span><span class="p">])</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>get_device_info()</code></td>
+<td>获取选定的设备信息</td>
+</tr>
+<tr>
+<td><code>get_wan_status()</code></td>
+<td>返回含 <code>ipaddr</code> 的字典，字段范围与 <code>wan --json</code> 一致</td>
+</tr>
+<tr>
+<td><code>list_virtual_servers()</code></td>
+<td>列出规范化的规则，用 <code>name</code> 选定更新目标</td>
+</tr>
+<tr>
+<td><code>add_virtual_server(src_port_start, src_port_end, dest_ip, dest_port, proto="all")</code></td>
+<td>添加映射</td>
+</tr>
+<tr>
+<td><code>delete_virtual_server(name)</code></td>
+<td>删除指定映射</td>
+</tr>
+<tr>
+<td><code>update_virtual_server(name, src_port_start, src_port_end, dest_ip, dest_port, proto=None, *, dry_run=False)</code></td>
+<td>预览或原位更新一条映射</td>
+</tr>
+</tbody>
+</table>
+<p>单端口传 <code>src_port_end=None</code>。更新时 <code>proto=None</code> 保留原协议。结果字典中的 <code>before</code> 和 <code>after</code> 是修改前的规则与目标规则，<code>changed</code> 表示两者有差异，<code>dry_run</code> 表示是否预览。只有存在差异且 <code>dry_run=False</code> 才写入并回读核对。</p>
+<p>参数或映射冲突会引发 <code>ValueError</code>。设备通信、WAN 地址读取或写入核对失败时捕获 <code>chatnet.TPLoginError</code>。写入结果不明时应重新读取规则。</p>
 <h2 id="_1">独立的观测与离线接口</h2>
 <table>
 <thead>

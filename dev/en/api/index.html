@@ -287,6 +287,28 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../tplogin/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    TP-Link Routers
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
     
     
     
@@ -301,10 +323,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
         
           
-          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
             
   
   
@@ -317,8 +339,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
             <span class="md-nav__icon md-icon"></span>
             Wireless Networks
           </label>
@@ -422,10 +444,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
         
           
-          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
             
   
   
@@ -438,8 +460,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_4">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
             <span class="md-nav__icon md-icon"></span>
             Commands and Interfaces
           </label>
@@ -557,6 +579,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#tplogin" class="md-nav__link">
+    <span class="md-ellipsis">
+      TP-Link routers
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#separate-observation-and-offline-apis" class="md-nav__link">
     <span class="md-ellipsis">
       Separate observation and offline APIs
@@ -620,6 +651,15 @@
   <a href="#normal-wi-fi-management" class="md-nav__link">
     <span class="md-ellipsis">
       Normal Wi-Fi management
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tplogin" class="md-nav__link">
+    <span class="md-ellipsis">
+      TP-Link routers
     </span>
   </a>
   
@@ -727,6 +767,59 @@
 <p>Functions return dictionaries with backend-specific state fields. Do not assume macOS always exposes network identity. Classify failures using <code>WifiError.code</code>. Python callers must inspect connection <code>status</code>: a returned <code>association_unverified</code> is not automatically a Python exception, while the CLI maps it to exit 2. An existing association does not revalidate <code>password</code>.</p>
 <p>The <code>password</code> parameter accepts a known credential held in controlled caller memory. Never log arguments or raw system-command output. A saved <code>profile</code> cannot be combined with a new passphrase, BSSID or open-network flag. See <a href="../wifi-management/">platform behavior</a> for persistence semantics.</p>
 <p>The CLI includes bounded interruption cleanup. Library calls do not replace host signal handlers; Python callers own their host lifecycle.</p>
+<h2 id="tplogin">TP-Link routers</h2>
+<p><code>TPLogin()</code> reads the <a href="../tplogin/">ChatEnv TPLink configuration</a>. This example reads WAN status and previews a mapping. Replace the sample rule name and address before running it.</p>
+<div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">chatnet</span><span class="w"> </span><span class="kn">import</span> <span class="n">TPLogin</span>
+
+<span class="n">router</span> <span class="o">=</span> <span class="n">TPLogin</span><span class="p">()</span>
+<span class="n">wan_ip</span> <span class="o">=</span> <span class="n">router</span><span class="o">.</span><span class="n">get_wan_status</span><span class="p">()[</span><span class="s2">"ipaddr"</span><span class="p">]</span>
+<span class="n">preview</span> <span class="o">=</span> <span class="n">router</span><span class="o">.</span><span class="n">update_virtual_server</span><span class="p">(</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">"redirect_1"</span><span class="p">,</span>
+    <span class="n">src_port_start</span><span class="o">=</span><span class="mi">8443</span><span class="p">,</span>
+    <span class="n">src_port_end</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+    <span class="n">dest_ip</span><span class="o">=</span><span class="s2">"192.0.2.30"</span><span class="p">,</span>
+    <span class="n">dest_port</span><span class="o">=</span><span class="mi">443</span><span class="p">,</span>
+    <span class="n">dry_run</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="k">if</span> <span class="n">preview</span><span class="p">[</span><span class="s2">"changed"</span><span class="p">]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">preview</span><span class="p">[</span><span class="s2">"before"</span><span class="p">],</span> <span class="n">preview</span><span class="p">[</span><span class="s2">"after"</span><span class="p">])</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>get_device_info()</code></td>
+<td>Read selected device information</td>
+</tr>
+<tr>
+<td><code>get_wan_status()</code></td>
+<td>Return a dictionary with <code>ipaddr</code> and the same selected fields as <code>wan --json</code></td>
+</tr>
+<tr>
+<td><code>list_virtual_servers()</code></td>
+<td>List normalized rules and their <code>name</code> values</td>
+</tr>
+<tr>
+<td><code>add_virtual_server(src_port_start, src_port_end, dest_ip, dest_port, proto="all")</code></td>
+<td>Add a mapping</td>
+</tr>
+<tr>
+<td><code>delete_virtual_server(name)</code></td>
+<td>Delete the specified mapping</td>
+</tr>
+<tr>
+<td><code>update_virtual_server(name, src_port_start, src_port_end, dest_ip, dest_port, proto=None, *, dry_run=False)</code></td>
+<td>Preview or update one mapping in place</td>
+</tr>
+</tbody>
+</table>
+<p>For one port, pass <code>src_port_end=None</code>. On update, <code>proto=None</code> preserves the existing protocol. The result dictionary contains the original rule in <code>before</code> and the proposed rule in <code>after</code>. The <code>changed</code> flag indicates a difference and <code>dry_run</code> identifies a preview. Only a difference with <code>dry_run=False</code> triggers a write and verification.</p>
+<p>Invalid arguments and mapping conflicts raise <code>ValueError</code>. Catch <code>chatnet.TPLoginError</code> for router communication errors, missing WAN addresses or failed verification. If the outcome of a write is unclear, read the rules again.</p>
 <h2 id="separate-observation-and-offline-apis">Separate observation and offline APIs</h2>
 <table>
 <thead>

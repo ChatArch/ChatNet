@@ -289,6 +289,28 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../tplogin/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    TP-Link Routers
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
     
     
     
@@ -303,10 +325,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
         
           
-          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
             
   
   
@@ -319,8 +341,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
             <span class="md-nav__icon md-icon"></span>
             Wireless Networks
           </label>
@@ -424,10 +446,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
         
           
-          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
             
   
   
@@ -440,8 +462,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_4">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
             <span class="md-nav__icon md-icon"></span>
             Commands and Interfaces
           </label>
@@ -750,6 +772,7 @@
 <span class="go">├── recovery  # Diagnose and recover locally; settings come from ChatEnv.</span>
 <span class="go">├── services  # Check browser services; sends requests and redacts Chromium tokens.</span>
 <span class="go">├── ssh  # Scan TCP ports; sends network traffic and may write --output.</span>
+<span class="go">├── tplogin  # Read TP-Link router status and manage port forwarding.</span>
 <span class="go">└── wifi  # Manage system Wi-Fi, observe scoped traffic and verify offline candidates.</span>
 </code></pre></div>
 <table>
@@ -763,6 +786,10 @@
 <tr>
 <td>Connect and inspect Wi-Fi</td>
 <td><a href="../wifi-management/">Wi-Fi management</a></td>
+</tr>
+<tr>
+<td>Check WAN status and manage port forwarding</td>
+<td><a href="../tplogin/">TP-Link routers</a></td>
 </tr>
 <tr>
 <td>Capture and offline records</td>
@@ -798,6 +825,16 @@
 │   └── run [--execute] [--json-output]  # Plan a recovery, or execute it with safety and budget checks.
 ├── services [--chromium-url CHROMIUM-URL] [--chromium-token CHROMIUM-TOKEN] [--chromedriver-url CHROMEDRIVER-URL] [--playwright-url PLAYWRIGHT-URL] [--timeout TIMEOUT]  # Check browser services; sends requests and redacts Chromium tokens.
 ├── ssh [--input INPUT-FILE] [--network NETWORK] [--port PORT] [--concurrency CONCURRENCY] [--output OUTPUT]  # Scan TCP ports; sends network traffic and may write --output.
+├── tplogin  # Read TP-Link router status and manage port forwarding.
+│   ├── info [--interactive]  # Show router device information as JSON.
+│   ├── ufw  # Manage the router's virtual server rules.
+│   │   ├── add [RULE-SPEC] [--proto PROTO] [--interactive]  # Add a rule in OUT_PORT:LOCAL_IP:IN_PORT format. Port ranges use START-END.
+│   │   ├── delete [--name NAME] [--id RULE-ID] [--interactive]  # Delete one rule by name or row number.
+│   │   ├── dump [PATH] [--interactive]  # Export forwarding rules as a portable JSON backup.
+│   │   ├── load &lt;PATH&gt; [--merge] [--delete] [--replace] [--interactive]  # Load a JSON backup. Validate the full plan before writing to the router.
+│   │   ├── status [--interactive]  # List virtual server rules.
+│   │   └── update [RULE-SPEC] [--name NAME] [--proto PROTO] [--dry-run] [--interactive]  # Update one named rule in OUT_PORT:LOCAL_IP:IN_PORT format.
+│   └── wan [--json] [--interactive]  # Print the router's WAN IPv4 address.
 └── wifi  # Manage system Wi-Fi, observe scoped traffic and verify offline candidates.
     ├── candidates [--ssid SSIDS] [--wordlist WORDLIST] [--output-dir OUTPUT-DIR] [--limit LIMIT]  # Prepare bounded guesses from SSID variants and a local wordlist.
     ├── capabilities  # Describe OS backends and requirements; no downloads or network changes.
@@ -833,6 +870,16 @@
 │   └── run  # Plan a recovery, or execute it with safety and budget checks.
 ├── services  # Check browser services; sends requests and redacts Chromium tokens.
 ├── ssh  # Scan TCP ports; sends network traffic and may write --output.
+├── tplogin  # Read TP-Link router status and manage port forwarding.
+│   ├── info  # Show router device information as JSON.
+│   ├── ufw  # Manage the router's virtual server rules.
+│   │   ├── add  # Add a rule in OUT_PORT:LOCAL_IP:IN_PORT format. Port ranges use START-END.
+│   │   ├── delete  # Delete one rule by name or row number.
+│   │   ├── dump  # Export forwarding rules as a portable JSON backup.
+│   │   ├── load  # Load a JSON backup. Validate the full plan before writing to the router.
+│   │   ├── status  # List virtual server rules.
+│   │   └── update  # Update one named rule in OUT_PORT:LOCAL_IP:IN_PORT format.
+│   └── wan  # Print the router's WAN IPv4 address.
 └── wifi  # Manage system Wi-Fi, observe scoped traffic and verify offline candidates.
     ├── candidates  # Prepare bounded guesses from SSID variants and a local wordlist.
     ├── capabilities  # Describe OS backends and requirements; no downloads or network changes.
