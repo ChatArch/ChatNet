@@ -16,12 +16,14 @@ chatnet
 ├── recovery  # Diagnose and recover locally; settings come from ChatEnv.
 ├── services  # Check browser services; sends requests and redacts Chromium tokens.
 ├── ssh  # Scan TCP ports; sends network traffic and may write --output.
+├── tplogin  # Read TP-Link router status and manage port forwarding.
 └── wifi  # Manage system Wi-Fi, observe scoped traffic and verify offline candidates.
 ```
 
 | 任务 | 指南 |
 | --- | --- |
 | 连接与查看无线网络 | [Wi-Fi 管理](wifi-management.md) |
+| 查询 WAN 和管理端口映射 | [TP-Link 路由器](tplogin.md) |
 | 观测与离线材料验证 | [观测与离线验证](wifi.md) |
 | 网络恢复与持久事件 | [离线网络恢复](recovery.md) |
 | Python 调用与系统条件 | [接口](api.md)、[能力](capabilities.md) |
@@ -48,6 +50,16 @@ chatnet
 │   └── run [--execute] [--json-output]  # Plan a recovery, or execute it with safety and budget checks.
 ├── services [--chromium-url CHROMIUM-URL] [--chromium-token CHROMIUM-TOKEN] [--chromedriver-url CHROMEDRIVER-URL] [--playwright-url PLAYWRIGHT-URL] [--timeout TIMEOUT]  # Check browser services; sends requests and redacts Chromium tokens.
 ├── ssh [--input INPUT-FILE] [--network NETWORK] [--port PORT] [--concurrency CONCURRENCY] [--output OUTPUT]  # Scan TCP ports; sends network traffic and may write --output.
+├── tplogin  # Read TP-Link router status and manage port forwarding.
+│   ├── info [--interactive]  # Show router device information as JSON.
+│   ├── ufw  # Manage the router's virtual server rules.
+│   │   ├── add [RULE-SPEC] [--proto PROTO] [--interactive]  # Add a rule in OUT_PORT:LOCAL_IP:IN_PORT format. Port ranges use START-END.
+│   │   ├── delete [--name NAME] [--id RULE-ID] [--interactive]  # Delete one rule by name or row number.
+│   │   ├── dump [PATH] [--interactive]  # Export forwarding rules as a portable JSON backup.
+│   │   ├── load <PATH> [--merge] [--delete] [--replace] [--interactive]  # Load a JSON backup. Validate the full plan before writing to the router.
+│   │   ├── status [--interactive]  # List virtual server rules.
+│   │   └── update [RULE-SPEC] [--name NAME] [--proto PROTO] [--dry-run] [--interactive]  # Update one named rule in OUT_PORT:LOCAL_IP:IN_PORT format.
+│   └── wan [--json] [--interactive]  # Print the router's WAN IPv4 address.
 └── wifi  # Manage system Wi-Fi, observe scoped traffic and verify offline candidates.
     ├── candidates [--ssid SSIDS] [--wordlist WORDLIST] [--output-dir OUTPUT-DIR] [--limit LIMIT]  # Prepare bounded guesses from SSID variants and a local wordlist.
     ├── capabilities  # Describe OS backends and requirements; no downloads or network changes.
@@ -86,6 +98,16 @@ chatnet
 │   └── run  # Plan a recovery, or execute it with safety and budget checks.
 ├── services  # Check browser services; sends requests and redacts Chromium tokens.
 ├── ssh  # Scan TCP ports; sends network traffic and may write --output.
+├── tplogin  # Read TP-Link router status and manage port forwarding.
+│   ├── info  # Show router device information as JSON.
+│   ├── ufw  # Manage the router's virtual server rules.
+│   │   ├── add  # Add a rule in OUT_PORT:LOCAL_IP:IN_PORT format. Port ranges use START-END.
+│   │   ├── delete  # Delete one rule by name or row number.
+│   │   ├── dump  # Export forwarding rules as a portable JSON backup.
+│   │   ├── load  # Load a JSON backup. Validate the full plan before writing to the router.
+│   │   ├── status  # List virtual server rules.
+│   │   └── update  # Update one named rule in OUT_PORT:LOCAL_IP:IN_PORT format.
+│   └── wan  # Print the router's WAN IPv4 address.
 └── wifi  # Manage system Wi-Fi, observe scoped traffic and verify offline candidates.
     ├── candidates  # Prepare bounded guesses from SSID variants and a local wordlist.
     ├── capabilities  # Describe OS backends and requirements; no downloads or network changes.

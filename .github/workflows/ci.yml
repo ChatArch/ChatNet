@@ -30,6 +30,8 @@ jobs:
           chatnet --version
           chatnet --tree
           chatnet --tree-brief
+          chatnet tplogin wan --help
+          chatnet tplogin ufw update --help
           chatnet wifi --help
           chatnet wifi capabilities
       - run: python -m build
@@ -43,6 +45,8 @@ jobs:
             "$RUNNER_TEMP/chatnet-wheel/bin/chatnet" --version
             "$RUNNER_TEMP/chatnet-wheel/bin/chatnet" --tree
             "$RUNNER_TEMP/chatnet-wheel/bin/chatnet" --tree-brief
+            "$RUNNER_TEMP/chatnet-wheel/bin/chatnet" tplogin wan --help
+            "$RUNNER_TEMP/chatnet-wheel/bin/chatnet" tplogin ufw update --help
             "$RUNNER_TEMP/chatnet-wheel/bin/chatnet" wifi --help
             "$RUNNER_TEMP/chatnet-wheel/bin/chatnet" wifi capabilities
           )

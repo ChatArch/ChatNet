@@ -34,6 +34,7 @@ Manage Wi-Fi, diagnose connections, check links and services, or reuse networkin
 
 | Entry | Contents |
 | --- | --- |
+| [TP-Link routers](tplogin.md) | Check WAN IPv4, preview and update port forwarding, and reuse earlier backups |
 | [CLI tree](cli-tree.md) | Registered full and brief trees, command groups and side effects |
 | [Python APIs](api.md) | Reusable functions, results and errors |
 | [Offline network recovery](recovery.md) | Guarded one-shot Linux recovery, budgets and private events |

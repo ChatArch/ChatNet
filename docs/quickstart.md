@@ -67,6 +67,18 @@ chatnet wifi connect --ssid 'Office WiFi' --timeout 30 -i
 chatnet wifi disconnect --interface wlan0 --timeout 15
 ```
 
+## 查询路由器上联地址
+
+已配置 ChatEnv `TPLink` 的用户可直接运行以下只读命令。首次使用请先[配置路由器](tplogin.md)。
+
+```sh
+chatnet tplogin wan -I
+chatnet tplogin wan --json -I
+chatnet tplogin ufw status
+```
+
+`wan` 输出路由器从上级网络获得的 IPv4 地址，可能是私网地址。`ufw status` 显示这台路由器的端口映射。
+
 ## 通用网络工具 { #network-tools }
 
 ```sh

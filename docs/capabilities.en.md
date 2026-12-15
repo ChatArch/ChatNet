@@ -12,6 +12,7 @@ ChatNet offers a common CLI and Python API over platform networking stacks. An i
 | Candidate preparation | `wifi candidates` | Existing local wordlist | No built-in downloads or online authentication |
 | Offline verification | `wifi verify` | Valid hc22000, candidates, Hashcat and compute backend | Exact SSID/BSSID scope; recovered secrets stay in private files |
 | Network recovery | `recovery check/logs/run` | Linux, recovery configuration, identity and management-path guards | One-shot operation; no background monitoring |
+| [TP-Link routers](tplogin.md) | `tplogin info/wan/ufw` | Reachable, compatible management interface and router administrator credentials | `ufw` manages port forwarding on the router. Update previews read rules without writing them |
 | Generic checks and proxy | `links/ping/ssh/services/proxy` | Appropriate reachability and explicit proxy configuration | Independent of wireless authentication |
 
 `observe` produces PCAP and `verify` accepts existing hc22000. No automatic PCAP-to-hc22000 conversion entrypoint is implemented; this is not a fully automatic password-recovery pipeline. Normal management never invokes it implicitly.

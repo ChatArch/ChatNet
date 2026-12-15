@@ -12,6 +12,7 @@ ChatNet 统一命令和 Python 调用，复用各平台的系统网络栈。功�
 | 候选准备 | `wifi candidates` | 已有本地词表 | 无内置下载，不在线认证 |
 | 离线验证 | `wifi verify` | 合格 hc22000、候选文件、Hashcat 及计算后端 | 精确 SSID/BSSID 范围；结果中的秘密只留私有文件 |
 | 网络恢复 | `recovery check/logs/run` | Linux、恢复配置、身份与管理路径保护 | 单次执行；不启用后台监控 |
+| [TP-Link 路由器](tplogin.md) | `tplogin info/wan/ufw` | 兼容的管理接口、可达的管理地址和管理员凭据 | `ufw` 管理路由器端口映射。更新预览会读取设备，跳过写入 |
 | 通用检查与代理 | `links/ping/ssh/services/proxy` | 相应网络可达性和显式代理配置 | 与无线认证解耦 |
 
 `observe` 生成 PCAP，`verify` 接收已有 hc22000。当前没有 PCAP → hc22000 自动转换入口，不承诺全自动密码恢复。普通管理不自动调用这些操作。

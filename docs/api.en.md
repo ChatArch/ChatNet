@@ -36,6 +36,40 @@ The `password` parameter accepts a known credential held in controlled caller me
 
 The CLI includes bounded interruption cleanup. Library calls do not replace host signal handlers; Python callers own their host lifecycle.
 
+## TP-Link routers { #tplogin }
+
+`TPLogin()` reads the [ChatEnv TPLink configuration](tplogin.md). This example reads WAN status and previews a mapping. Replace the sample rule name and address before running it.
+
+```python
+from chatnet import TPLogin
+
+router = TPLogin()
+wan_ip = router.get_wan_status()["ipaddr"]
+preview = router.update_virtual_server(
+    name="redirect_1",
+    src_port_start=8443,
+    src_port_end=None,
+    dest_ip="192.0.2.30",
+    dest_port=443,
+    dry_run=True,
+)
+if preview["changed"]:
+    print(preview["before"], preview["after"])
+```
+
+| Method | Behavior |
+| --- | --- |
+| `get_device_info()` | Read selected device information |
+| `get_wan_status()` | Return a dictionary with `ipaddr` and the same selected fields as `wan --json` |
+| `list_virtual_servers()` | List normalized rules and their `name` values |
+| `add_virtual_server(src_port_start, src_port_end, dest_ip, dest_port, proto="all")` | Add a mapping |
+| `delete_virtual_server(name)` | Delete the specified mapping |
+| `update_virtual_server(name, src_port_start, src_port_end, dest_ip, dest_port, proto=None, *, dry_run=False)` | Preview or update one mapping in place |
+
+For one port, pass `src_port_end=None`. On update, `proto=None` preserves the existing protocol. The result dictionary contains the original rule in `before` and the proposed rule in `after`. The `changed` flag indicates a difference and `dry_run` identifies a preview. Only a difference with `dry_run=False` triggers a write and verification.
+
+Invalid arguments and mapping conflicts raise `ValueError`. Catch `chatnet.TPLoginError` for router communication errors, missing WAN addresses or failed verification. If the outcome of a write is unclear, read the rules again.
+
 ## Separate observation and offline APIs
 
 | Module and function | Purpose |
