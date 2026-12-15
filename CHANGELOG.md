@@ -1,5 +1,16 @@
 # 更新记录
 
+## 0.2.7 - 2026-12-15
+
+### 迁移
+
+- 将 ChatTool 的 TP-Link 设备信息、端口映射查询、增删和批量导入导出迁入 `chatnet tplogin`。Python 入口改为 `from chatnet import TPLogin`。沿用 ChatEnv `TPLink` 配置、`tplink` 和 `tplogin` 别名及旧版 JSON 规则备份。
+
+### 新增
+
+- `chatnet tplogin wan` 默认只输出 WAN IPv4，`--json` 和 `TPLogin.get_wan_status()` 只返回允许的状态字段。
+- `chatnet tplogin ufw update` 和 `TPLogin.update_virtual_server()` 支持按名称预览并更新单条映射。省略协议时保留原值，仅写入变化的字段并回读核对。预览和配置相同时均跳过写入。
+
 ## 0.2.6 - 2026-12-01
 
 ### 新增

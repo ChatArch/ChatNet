@@ -24,6 +24,7 @@ from chatnet import __version__
 from chatnet.link_check import check_service_url, check_urls, collect_urls
 from chatnet.scanner import ping_scan, port_scan
 from chatnet.service_urls import append_token, ensure_path
+from chatnet.tplogin_cli import tplogin
 from chatnet.wifi_cli import wifi
 
 
@@ -278,6 +279,7 @@ def _resolve_inputs(schema: CommandSchema, provided: dict[str, object], interact
     return resolve_command_inputs(schema=schema, provided=provided, interactive=interactive, usage=usage)
 
 
+main.add_command(tplogin)
 main.add_command(wifi)
 
 

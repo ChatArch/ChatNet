@@ -51,4 +51,25 @@ def load_chatnet_proxy_config() -> type[ChatNetProxyConfig]:
     return ChatNetProxyConfig
 
 
-__all__ = ["ChatNetProxyConfig", "load_chatnet_proxy_config"]
+class TPLinkConfig(BaseEnvConfig):
+    """Keep the original TPLink store and aliases when moving from ChatTool."""
+
+    _title = "TP-Link Router Configuration"
+    _aliases = ["tplink", "tplogin"]
+    _storage_dir = "TPLink"
+
+    TPLOGIN_URL = EnvField("TPLOGIN_URL", default="http://192.168.1.1", desc="TP-Link router URL.")
+    TPLOGIN_AUTH_PASSWORD = EnvField(
+        "TPLOGIN_AUTH_PASSWORD", desc="Router management password.", is_sensitive=True,
+    )
+
+    @classmethod
+    def test(cls) -> None:
+        """Check the loaded configuration locally without logging in."""
+        from chatnet.tplogin import validate_url
+
+        validate_url(cls.TPLOGIN_URL.value)
+        print("TP-Link URL valid. Password configured:", bool(cls.TPLOGIN_AUTH_PASSWORD.value))
+
+
+__all__ = ["ChatNetProxyConfig", "load_chatnet_proxy_config", "TPLinkConfig"]

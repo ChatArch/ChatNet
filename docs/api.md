@@ -36,6 +36,40 @@ if capabilities["available"]:
 
 CLI 已接入有界中断清理；库接口不改变宿主信号处理器，Python 调用者负责宿主生命周期。
 
+## TP-Link 路由器 { #tplogin }
+
+`TPLogin()` 读取 [ChatEnv 的 TPLink 配置](tplogin.md)。下面的示例读取 WAN 状态并预览一条映射，运行前请替换规则名和示例地址。
+
+```python
+from chatnet import TPLogin
+
+router = TPLogin()
+wan_ip = router.get_wan_status()["ipaddr"]
+preview = router.update_virtual_server(
+    name="redirect_1",
+    src_port_start=8443,
+    src_port_end=None,
+    dest_ip="192.0.2.30",
+    dest_port=443,
+    dry_run=True,
+)
+if preview["changed"]:
+    print(preview["before"], preview["after"])
+```
+
+| 方法 | 行为 |
+| --- | --- |
+| `get_device_info()` | 获取选定的设备信息 |
+| `get_wan_status()` | 返回含 `ipaddr` 的字典，字段范围与 `wan --json` 一致 |
+| `list_virtual_servers()` | 列出规范化的规则，用 `name` 选定更新目标 |
+| `add_virtual_server(src_port_start, src_port_end, dest_ip, dest_port, proto="all")` | 添加映射 |
+| `delete_virtual_server(name)` | 删除指定映射 |
+| `update_virtual_server(name, src_port_start, src_port_end, dest_ip, dest_port, proto=None, *, dry_run=False)` | 预览或原位更新一条映射 |
+
+单端口传 `src_port_end=None`。更新时 `proto=None` 保留原协议。结果字典中的 `before` 和 `after` 是修改前的规则与目标规则，`changed` 表示两者有差异，`dry_run` 表示是否预览。只有存在差异且 `dry_run=False` 才写入并回读核对。
+
+参数或映射冲突会引发 `ValueError`。设备通信、WAN 地址读取或写入核对失败时捕获 `chatnet.TPLoginError`。写入结果不明时应重新读取规则。
+
 ## 独立的观测与离线接口
 
 | 模块与函数 | 用途 |

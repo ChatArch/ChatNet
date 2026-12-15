@@ -67,6 +67,18 @@ Disconnect requires an explicit real wireless interface and retains saved profil
 chatnet wifi disconnect --interface wlan0 --timeout 15
 ```
 
+## Check the router’s upstream address
+
+With an existing ChatEnv `TPLink` configuration, run these read-only commands directly. For a new installation, [configure the router](tplogin.md) first.
+
+```sh
+chatnet tplogin wan -I
+chatnet tplogin wan --json -I
+chatnet tplogin ufw status
+```
+
+`wan` prints the router’s upstream IPv4 address, which may be private. `ufw status` lists port forwarding rules on this router.
+
 ## Generic network tools
 
 ```sh

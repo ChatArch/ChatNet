@@ -31,6 +31,7 @@ plugins:
           nav_translations:
             首页: Home
             快速开始: Quickstart
+            TP-Link 路由器: TP-Link Routers
             无线网络: Wireless Networks
             Wi-Fi 管理: Wi-Fi Management
             观测与离线验证: Observation and Offline Verification
@@ -51,6 +52,7 @@ markdown_extensions:
 nav:
   - 首页: index.md
   - 快速开始: quickstart.md
+  - TP-Link 路由器: tplogin.md
   - 无线网络:
       - Wi-Fi 管理: wifi-management.md
       - 观测与离线验证: wifi.md
